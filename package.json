@@ -1,0 +1,20 @@
+{
+  "name": "red-prototype-skeleton",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Phaser 3 + TypeScript + Vite skeleton for the RED game prototype pipeline.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-itch
+.DS_Store
+*.log
+.vite
+.playwright-mcp
+.env
+.env.*
+!.env.example
