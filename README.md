@@ -39,28 +39,38 @@ npm run preview
 
 ## Deploy it
 
-The build is static — drop `dist/` on any static host. Two paths supported by the chosen stack:
+**Live build:** https://rumpers.github.io/red-prototype/
 
-### itch.io (primary)
+`git push` to `main` → GitHub Actions builds and publishes to GitHub Pages. No manual upload step.
 
-1. `npm run build`
-2. Zip the contents of `dist/` (not the `dist/` folder itself — the zip root must contain `index.html`).
-   ```bash
-   cd dist && zip -r ../red-prototype.zip . && cd ..
-   ```
-3. On itch.io, create a new project, set kind to **HTML**, upload `red-prototype.zip`, mark it as "This file will be played in the browser", set viewport to 960×540, save.
+The pipeline is defined in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-A future ticket (RED-6) will automate this via `butler` CLI in CI.
+1. `npm ci`
+2. `npm run build` (typecheck + Vite bundle into `dist/`)
+3. Upload `dist/` as a Pages artifact and deploy.
 
-### Static host preview (Vercel / Netlify / Cloudflare Pages)
+`vite.config.ts` sets `base: "./"` so the bundle works from any path — GitHub Pages project subpath, itch.io zip, or a Vercel/Netlify preview, no config change needed.
 
-Point any static host at this repo with:
+### First-time Pages setup
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Install command: `npm install`
+Enable Pages once on a fresh clone of this repo (or a fork):
 
-`vite.config.ts` sets `base: "./"` so the bundle works from any path (root or subdirectory), which is what itch.io and most preview hosts want.
+```bash
+gh api -X POST /repos/<owner>/<repo>/pages -f build_type=workflow
+```
+
+Then push to `main`. The Action handles every deploy after that.
+
+### Alternative: itch.io HTML upload
+
+Same `dist/` works as an itch.io HTML build when we want a playable page off GitHub:
+
+```bash
+npm run build
+cd dist && zip -r ../red-prototype.zip . && cd ..
+```
+
+Upload on itch.io with kind **HTML**, mark "This file will be played in the browser", viewport 960×540.
 
 ## Layout
 
@@ -87,4 +97,4 @@ Point any static host at this repo with:
 
 ## Status
 
-Skeleton only. This is intentionally the smallest thing that proves the loop runs end-to-end. Vertical-slice prototype work is tracked in [RED-5](/RED/issues/RED-5). Deploy automation is [RED-6](/RED/issues/RED-6).
+Skeleton only. This is intentionally the smallest thing that proves the loop runs end-to-end. Vertical-slice prototype work is tracked in [RED-5](/RED/issues/RED-5). Deploy pipeline ([RED-6](/RED/issues/RED-6)) is live — see the **Deploy it** section above.
